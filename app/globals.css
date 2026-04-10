@@ -1,26 +1,128 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ── THEME VARIABLES ── */
+@theme {
+  /* Colors */
+  --color-background: #ffffff;
+  --color-background-alt: #f4f7ff;
+  --color-foreground: #0d1b3e;
+  --color-foreground-muted: #5a6a8a;
+  --color-primary: #102864;
+  --color-primary-light: #1a3a8a;
+  --color-primary-deep: #0a1c45;
+  --color-accent: #00d4c8;
+  --color-accent-hover: #00ede0;
+  --color-accent2: #f5a623;
+  --color-card: #ffffff;
+  --color-border: rgba(16,40,100,0.12);
+  
+  /* Fonts */
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
+
+  /* Custom Spacing */
+  --spacing-18: 4.5rem;
+  --spacing-22: 5.5rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Dark Mode Override */
+@layer base {
+  .dark {
+    --color-background: #0a0e1a;
+    --color-background-alt: #111827;
+    --color-foreground: #f1f5f9;
+    --color-foreground-muted: #94a3b8;
+    --color-primary: #1e3a8a;
+    --color-primary-light: #2563eb;
+    --color-primary-deep: #0f172a;
+    --color-accent: #00d4c8;
+    --color-accent-hover: #00ede0;
+    --color-accent2: #f5a623;
+    --color-card: #1e293b;
+    --color-border: rgba(148,163,184,0.15);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ── BASE STYLES ── */
+html {
+  scroll-behavior: smooth;
 }
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-heading);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.4); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── UTILITY CLASSES ── */
+.gradient-primary {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+}
+
+.gradient-hero {
+  background: linear-gradient(135deg, var(--color-primary-deep) 0%, var(--color-primary) 50%, #1d4290 100%);
+}
+
+.dark .gradient-hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1e40af 100%);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── SCROLLBAR STYLING ── */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background-alt);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-light);
+}
+

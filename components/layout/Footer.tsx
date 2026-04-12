@@ -27,8 +27,8 @@ const footerLinks = {
 
 export function Footer() {
   return (
-    <footer className="bg-primary-deep pt-16 pb-8 px-[5vw] border-t border-white/6">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-[60px] mb-[60px]">
+    <footer className="bg-primary-deep pt-12 sm:pt-16 pb-6 sm:pb-8 px-[4vw] sm:px-[5vw] border-t border-white/6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-12 lg:gap-[60px] mb-12 sm:mb-[60px]">
         {/* Brand */}
         <div>
           <div className="flex items-center gap-3 mb-4">
@@ -44,7 +44,7 @@ export function Footer() {
           <p className="text-sm text-white/50 leading-relaxed mb-6">
             Transforming bold ideas into powerful digital products. Your success is our mission — one pixel, one line of code at a time.
           </p>
-          <div className="flex gap-3">
+          <div className="flex gap-2.5 sm:gap-3">
             <a
               href="#"
               className="w-10 h-10 rounded-lg bg-white/6 border border-white/10 flex items-center justify-center text-white text-sm font-bold hover:bg-accent/15 hover:border-accent transition-all duration-200"
@@ -82,8 +82,8 @@ export function Footer() {
             Company
           </h5>
           <ul className="list-none">
-            {footerLinks.company.map((link) => (
-              <li key={link.href} className="mb-2.5">
+            {footerLinks.company.map((link, index) => (
+              <li key={`company-${link.label}-${index}`} className="mb-2.5">
                 <Link
                   href={link.href}
                   className="text-white/50 no-underline text-sm transition-colors duration-200 hover:text-accent"
@@ -101,8 +101,8 @@ export function Footer() {
             Services
           </h5>
           <ul className="list-none">
-            {footerLinks.services.map((link) => (
-              <li key={link.href} className="mb-2.5">
+            {footerLinks.services.map((link, index) => (
+              <li key={`service-${link.label}-${index}`} className="mb-2.5">
                 <Link
                   href={link.href}
                   className="text-white/50 no-underline text-sm transition-colors duration-200 hover:text-accent"
@@ -120,8 +120,8 @@ export function Footer() {
             Products
           </h5>
           <ul className="list-none">
-            {footerLinks.products.map((link) => (
-              <li key={link.href} className="mb-2.5">
+            {footerLinks.products.map((link, index) => (
+              <li key={`product-${link.label}-${index}`} className="mb-2.5">
                 <Link
                   href={link.href}
                   className="text-white/50 no-underline text-sm transition-colors duration-200 hover:text-accent"
@@ -135,7 +135,7 @@ export function Footer() {
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-white/6 pt-7 flex flex-col md:flex-row justify-between items-center gap-4 flex-wrap">
+      <div className="border-t border-white/6 pt-6 sm:pt-7 flex flex-col sm:flex-row justify-between items-center gap-4 flex-wrap">
         <p className="text-xs text-white/35">
           © 2026 Tech Titans. All rights reserved. Crafted with ❤️ in Indore, India.
         </p>

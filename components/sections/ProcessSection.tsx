@@ -25,7 +25,7 @@ const steps = [
 
 export function ProcessSection() {
   return (
-    <section id="process" className="py-24 px-[5vw] bg-background">
+    <section id="process" className="py-16 sm:py-24 px-[4vw] sm:px-[5vw] bg-background">
       <ScrollReveal>
         <div className="text-center mb-16">
           <div className="text-xs font-semibold tracking-[0.15em] uppercase text-accent mb-3.5">
@@ -41,17 +41,17 @@ export function ProcessSection() {
       </ScrollReveal>
 
       <ScrollReveal>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-0 relative">
-          {/* Connecting Line */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-6 lg:gap-0 relative">
+          {/* Connecting Line - Desktop Only */}
           <div className="hidden lg:block absolute top-9 left-[12%] right-[12%] h-0.5 bg-gradient-to-r from-accent to-primary z-0" />
           
           {steps.map((step, index) => (
-            <div key={index} className="text-center px-5 relative z-10">
-              <div className="w-[72px] h-[72px] rounded-full bg-primary border-4 border-white shadow-[0_0_0_3px_var(--accent)] flex items-center justify-center font-heading text-xl font-extrabold text-white mx-auto mb-6">
+            <div key={index} className="text-center px-3 sm:px-5 relative z-10">
+              <div className="w-[60px] h-[60px] sm:w-[72px] sm:h-[72px] rounded-full bg-primary border-4 border-white shadow-[0_0_0_3px_var(--accent)] flex items-center justify-center font-heading text-lg sm:text-xl font-extrabold text-white mx-auto mb-4 sm:mb-6">
                 {step.num}
               </div>
-              <h4 className="text-base font-bold mb-2.5">{step.title}</h4>
-              <p className="text-xs text-foreground-muted leading-relaxed">{step.description}</p>
+              <h4 className="text-sm sm:text-base font-bold mb-2 sm:mb-2.5">{step.title}</h4>
+              <p className="text-[11px] sm:text-xs text-foreground-muted leading-relaxed">{step.description}</p>
             </div>
           ))}
         </div>

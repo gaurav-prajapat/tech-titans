@@ -11,7 +11,7 @@ const portfolioItems = [
 
 export function PortfolioSection() {
   return (
-    <section id="portfolio" className="py-24 px-[5vw] bg-background-alt">
+    <section id="portfolio" className="py-16 sm:py-24 px-[4vw] sm:px-[5vw] bg-background-alt">
       <ScrollReveal>
         <div className="text-center mb-16">
           <div className="text-xs font-semibold tracking-[0.15em] uppercase text-accent mb-3.5">
@@ -27,23 +27,23 @@ export function PortfolioSection() {
       </ScrollReveal>
 
       <ScrollReveal>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {portfolioItems.map((item, index) => (
             <div key={index} className="rounded-2xl overflow-hidden relative aspect-[4/3] cursor-pointer group hover:scale-[1.02] transition-transform duration-250">
-              <div className={`absolute inset-0 bg-gradient-to-br ${item.gradient} flex items-center justify-center text-6xl`}>
+              <div className={`absolute inset-0 bg-gradient-to-br ${item.gradient} flex items-center justify-center text-5xl sm:text-6xl`}>
                 {item.emoji}
               </div>
               
               {/* Always visible title */}
-              <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-primary-deep/85 to-transparent">
-                <h4 className="text-sm font-bold text-white">{item.title}</h4>
-                <p className="text-xs text-white/65">{item.subtitle}</p>
+              <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-4 bg-gradient-to-t from-primary-deep/85 to-transparent">
+                <h4 className="text-xs sm:text-sm font-bold text-white">{item.title}</h4>
+                <p className="text-[10px] sm:text-xs text-white/65">{item.subtitle}</p>
               </div>
               
-              {/* Hover overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-primary-deep/92 via-primary-deep/30 to-transparent flex flex-col justify-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <h4 className="text-lg font-bold text-white">{item.overlay}</h4>
-                <p className="text-xs text-white/70 mt-1">{item.tech}</p>
+              {/* Hover overlay - tap to reveal on mobile */}
+              <div className="absolute inset-0 bg-gradient-to-t from-primary-deep/92 via-primary-deep/30 to-transparent flex flex-col justify-end p-4 sm:p-6 opacity-0 group-hover:opacity-100 group-active:opacity-100 transition-opacity duration-300">
+                <h4 className="text-base sm:text-lg font-bold text-white">{item.overlay}</h4>
+                <p className="text-[10px] sm:text-xs text-white/70 mt-1">{item.tech}</p>
               </div>
             </div>
           ))}
